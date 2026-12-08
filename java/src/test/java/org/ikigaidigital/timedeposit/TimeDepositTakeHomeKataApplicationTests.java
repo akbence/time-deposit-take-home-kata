@@ -32,7 +32,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class TimeDepositTakeHomeKataApplicationTests {
     private static final LocalDate EXPLICIT_AS_OF_DATE = LocalDate.of(2026, 12, 8);
-    private static final LocalDate FIXED_TODAY = LocalDate.of(2026, 12, 9);
 
     @Autowired
     private MockMvc mockMvc;

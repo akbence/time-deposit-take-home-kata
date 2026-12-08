@@ -31,4 +31,9 @@ public class TimeDepositPersistenceMapper {
     private Withdrawal toDomain(WithdrawalJpaEntity entity) {
         return new Withdrawal(entity.getId(), entity.getAmount().doubleValue(), entity.getDate());
     }
+
+    public TimeDeposit toDomainWithoutWithdrawals(TimeDepositJpaEntity entity) {
+        return new TimeDeposit(entity.getId(), entity.getPlanType(), entity.getBalance().doubleValue(),
+                entity.getOpenedDate(), entity.getLastInterestAppliedDate());
+    }
 }

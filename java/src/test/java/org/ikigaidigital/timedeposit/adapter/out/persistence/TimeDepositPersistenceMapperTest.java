@@ -10,9 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 class TimeDepositPersistenceMapperTest {
     private final TimeDepositPersistenceMapper mapper = new TimeDepositPersistenceMapper();
@@ -58,5 +56,16 @@ class TimeDepositPersistenceMapperTest {
 
         verify(entity).setBalance(new BigDecimal("1000.83"));
         verify(entity).setLastInterestAppliedDate(date);
+    }
+
+    @Test
+    void mappingForBalanceUpdateDoesNotTouchWithdrawals() {
+        TimeDepositJpaEntity entity = mock(TimeDepositJpaEntity.class);
+        when(entity.getId()).thenReturn(1);
+        when(entity.getBalance()).thenReturn(new BigDecimal("1000.00"));
+
+        mapper.toDomainWithoutWithdrawals(entity);
+
+        verify(entity, never()).getWithdrawals();
     }
 }

@@ -61,9 +61,10 @@ public class TimeDepositPersistenceAdapter implements TimeDepositRepositoryPort 
 
     @Override
     public List<TimeDeposit> findBatchAfter(int lastId, int batchSize) {
-        List<TimeDepositJpaEntity> entities =
-                repository.findByIdGreaterThanOrderByIdAsc(lastId, Limit.of(batchSize));
-        return mapper.toDomain(entities);
+        return repository.findByIdGreaterThanOrderByIdAsc(lastId, Limit.of(batchSize))
+                .stream()
+                .map(mapper::toDomainWithoutWithdrawals)
+                .toList();
     }
 
     @Override

@@ -42,7 +42,7 @@ public class TimeDepositController {
     }
 
     @GetMapping
-    @Operation(summary = "List all time deposits", description = "Returns every time deposit and its withdrawals.",
+    @Operation(summary = "List all time deposits", description = "Returns every time deposit and its withdrawals. Pageable, with a maximum page size of 500.",
             responses = @ApiResponse(responseCode = "200", description = "Time deposits",
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = TimeDepositResponse.class)))))
     public List<TimeDepositResponse> getAllTimeDeposits(
