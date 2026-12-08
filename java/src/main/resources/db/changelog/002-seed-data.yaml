@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-data
+      author: admin
+      changes:
+        - insert:
+            tableName: time_deposits
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: plan_type, value: basic }
+              - column: { name: opened_date, valueDate: '2025-01-15' }
+              - column: { name: last_interest_applied_date, value: null }
+              - column: { name: balance, valueNumeric: 25000.00 }
+        - insert:
+            tableName: time_deposits
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: plan_type, value: student }
+              - column: { name: opened_date, valueDate: '2026-06-01' }
+              - column: { name: last_interest_applied_date, value: null }
+              - column: { name: balance, valueNumeric: 12500.50 }
+        - insert:
+            tableName: time_deposits
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: plan_type, value: premium }
+              - column: { name: opened_date, valueDate: '2026-09-01' }
+              - column: { name: last_interest_applied_date, value: null }
+              - column: { name: balance, valueNumeric: 80000.00 }
+        - insert:
+            tableName: time_deposits
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: plan_type, value: student }
+              - column: { name: opened_date, valueDate: '2026-11-15' }
+              - column: { name: last_interest_applied_date, value: null }
+              - column: { name: balance, valueNumeric: 4500.00 }
+        - insert:
+            tableName: time_deposits
+            columns:
+              - column: { name: id, valueNumeric: 5 }
+              - column: { name: plan_type, value: basic }
+              - column: { name: opened_date, valueDate: '2024-08-20' }
+              - column: { name: last_interest_applied_date, value: '2026-11-01' }
+              - column: { name: balance, valueNumeric: 100000.00 }
+        - insert:
+            tableName: withdrawals
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: time_deposit_id, valueNumeric: 1 }
+              - column: { name: amount, valueNumeric: 1250.00 }
+              - column: { name: date, valueDate: '2025-04-15' }
+        - insert:
+            tableName: withdrawals
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: time_deposit_id, valueNumeric: 1 }
+              - column: { name: amount, valueNumeric: 500.00 }
+              - column: { name: date, valueDate: '2025-10-10' }
+        - insert:
+            tableName: withdrawals
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: time_deposit_id, valueNumeric: 2 }
+              - column: { name: amount, valueNumeric: 300.00 }
+              - column: { name: date, valueDate: '2026-08-20' }
+        - insert:
+            tableName: withdrawals
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: time_deposit_id, valueNumeric: 3 }
+              - column: { name: amount, valueNumeric: 2000.00 }
+              - column: { name: date, valueDate: '2026-10-12' }
+        - insert:
+            tableName: withdrawals
+            columns:
+              - column: { name: id, valueNumeric: 5 }
+              - column: { name: time_deposit_id, valueNumeric: 5 }
+              - column: { name: amount, valueNumeric: 5000.00 }
+              - column: { name: date, valueDate: '2025-02-01' }
