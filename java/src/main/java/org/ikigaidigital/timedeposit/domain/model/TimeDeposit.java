@@ -1,12 +1,12 @@
-package org.ikigaidigital;
+package org.ikigaidigital.timedeposit.domain.model;
 
 import java.time.LocalDate;
 
 public class TimeDeposit {
-    private int id;
-    private String planType;
+    private final int id;
+    private final String planType;
     private Double balance;
-    private LocalDate openedDate;
+    private final LocalDate openedDate;
     private LocalDate lastInterestAppliedDate;
 
     public TimeDeposit(int id, String planType, Double balance, LocalDate openedDate) {
@@ -23,28 +23,10 @@ public class TimeDeposit {
     }
 
     public int getId() { return id; }
-
-    public String getPlanType() {
-        return planType;
-    }
-
-    public Double getBalance() {
-        return balance;
-    }
-
-    public LocalDate getOpenedDate() {
-        return openedDate;
-    }
-
-    public LocalDate getLastInterestAppliedDate() {
-        return lastInterestAppliedDate;
-    }
-
-    public void setBalance(Double balance) {
-        this.balance = balance;
-    }
-
-    public void setLastInterestAppliedDate(LocalDate lastInterestAppliedDate) {
-        this.lastInterestAppliedDate = lastInterestAppliedDate;
-    }
+    public String getPlanType() { return planType; }
+    public Double getBalance() { return balance; }
+    public LocalDate getOpenedDate() { return openedDate; }
+    public LocalDate getLastInterestAppliedDate() { return lastInterestAppliedDate; }
+    public void setBalance(Double balance) { this.balance = balance; }
+    public void setLastInterestAppliedDate(LocalDate date) { this.lastInterestAppliedDate = date; }
 }

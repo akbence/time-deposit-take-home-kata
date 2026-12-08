@@ -1,0 +1,41 @@
+package org.ikigaidigital.timedeposit.application.service;
+
+import org.ikigaidigital.timedeposit.application.port.in.GetAllTimeDepositsUseCase;
+import org.ikigaidigital.timedeposit.application.port.in.UpdateBalancesUseCase;
+import org.ikigaidigital.timedeposit.domain.model.TimeDeposit;
+import org.ikigaidigital.timedeposit.domain.model.TimeDepositCalculator;
+import org.ikigaidigital.timedeposit.domain.port.out.TimeDepositRepositoryPort;
+
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.List;
+
+public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase, UpdateBalancesUseCase {
+    private final TimeDepositRepositoryPort repository;
+    private final TimeDepositCalculator calculator;
+    private final Clock clock;
+
+    public TimeDepositApplicationService(TimeDepositRepositoryPort repository,
+                                         TimeDepositCalculator calculator, Clock clock) {
+        this.repository = repository;
+        this.calculator = calculator;
+        this.clock = clock;
+    }
+
+    @Override
+    public List<TimeDeposit> getAllTimeDeposits() {
+        return repository.findAll();
+    }
+
+    @Override
+    public void updateBalances() {
+        updateBalances(LocalDate.now(clock));
+    }
+
+    @Override
+    public void updateBalances(LocalDate asOfDate) {
+        List<TimeDeposit> deposits = repository.findAll();
+        calculator.updateBalance(deposits, asOfDate);
+        repository.saveAll(deposits);
+    }
+}

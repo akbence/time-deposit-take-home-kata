@@ -1,4 +1,9 @@
-package org.ikigaidigital;
+package org.ikigaidigital.timedeposit.domain.model;
+
+import org.ikigaidigital.timedeposit.domain.policy.BasicInterestPolicy;
+import org.ikigaidigital.timedeposit.domain.policy.NoOpInterestPolicy;
+import org.ikigaidigital.timedeposit.domain.policy.PremiumInterestPolicy;
+import org.ikigaidigital.timedeposit.domain.policy.StudentInterestPolicy;
 
 import org.junit.jupiter.api.Test;
 
@@ -9,7 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class TimeDepositCalculatorTest {
     private static final LocalDate OPENED = LocalDate.of(2024, 1, 1);
-    private final TimeDepositCalculator calculator = new TimeDepositCalculator();
+    private final TimeDepositCalculator calculator = new TimeDepositCalculator(
+            List.of(new BasicInterestPolicy(), new StudentInterestPolicy(), new PremiumInterestPolicy()),
+            new NoOpInterestPolicy());
 
     @Test
     void basicStartsAccruingAfterThirtyDays() {
@@ -60,10 +67,10 @@ class TimeDepositCalculatorTest {
         calculator.updateBalance(List.of(positiveInterest), asOfDate);
         assertThat(positiveInterest.getLastInterestAppliedDate()).isEqualTo(asOfDate);
     }
-/**Comment out just right now, because as the task implies, the "he calculation works correctly and is running in production."
- * Altough, I think this is definitely a bug, because the inner working of the calculator.updateBalance has a floating point
- * calculation error.
-**/
+    /**Comment out just right now, because as the task implies, the "he calculation works correctly and is running in production."
+     * Altough, I think this is definitely a bug, because the inner working of the calculator.updateBalance has a floating point
+     * calculation error.
+     **/
 //    @Test
 //    void repeatedCallsDoNotUseLastInterestDateToSuppressInterest() {
 //        TimeDeposit deposit = deposit("basic", 1_000.00, OPENED, null);
@@ -78,7 +85,7 @@ class TimeDepositCalculatorTest {
 //    }
 
     private void assertBalanceAfterDays(String planType, double openingBalance, int ageDays,
-                                       double expectedBalance) {
+                                        double expectedBalance) {
         TimeDeposit deposit = deposit(planType, openingBalance, OPENED, null);
         calculator.updateBalance(List.of(deposit), OPENED.plusDays(ageDays));
         assertThat(deposit.getBalance()).isEqualTo(expectedBalance);
