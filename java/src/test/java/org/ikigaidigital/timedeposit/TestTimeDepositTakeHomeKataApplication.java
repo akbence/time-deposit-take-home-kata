@@ -1,4 +1,4 @@
-package org.ikigaidigital.time_deposit_take_home_kata;
+package org.ikigaidigital.timedeposit;
 
 import org.ikigaidigital.TimeDepositTakeHomeKataApplication;
 import org.springframework.boot.SpringApplication;
