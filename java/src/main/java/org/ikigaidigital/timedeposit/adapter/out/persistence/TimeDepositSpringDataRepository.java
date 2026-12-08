@@ -10,4 +10,7 @@ public interface TimeDepositSpringDataRepository extends JpaRepository<TimeDepos
     @Override
     @EntityGraph(attributePaths = "withdrawals")
     List<TimeDepositJpaEntity> findAll();
+
+    @EntityGraph(attributePaths = "withdrawals")
+    List<TimeDepositJpaEntity> findByIdIn(List<Integer> ids);
 }

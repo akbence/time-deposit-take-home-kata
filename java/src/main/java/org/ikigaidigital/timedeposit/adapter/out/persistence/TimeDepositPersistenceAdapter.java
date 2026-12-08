@@ -3,6 +3,9 @@ package org.ikigaidigital.timedeposit.adapter.out.persistence;
 import org.ikigaidigital.timedeposit.adapter.out.persistence.entity.TimeDepositJpaEntity;
 import org.ikigaidigital.timedeposit.domain.model.TimeDeposit;
 import org.ikigaidigital.timedeposit.domain.port.out.TimeDepositRepositoryPort;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,6 +27,22 @@ public class TimeDepositPersistenceAdapter implements TimeDepositRepositoryPort 
     @Override
     public List<TimeDeposit> findAll() {
         return mapper.toDomain(repository.findAll());
+    }
+
+    @Override
+    public List<TimeDeposit> findAll(int page, int size) {
+        Sort sort = Sort.by(Sort.Direction.DESC, "openedDate")
+                .and(Sort.by(Sort.Direction.DESC, "id"));
+        Page<TimeDepositJpaEntity> selectedPage = repository.findAll(PageRequest.of(page, size, sort));
+        List<Integer> ids = selectedPage.getContent().stream().map(TimeDepositJpaEntity::getId).toList();
+        if (ids.isEmpty()) {
+            return List.of();
+        }
+
+        Map<Integer, TimeDepositJpaEntity> fetchedById = repository.findByIdIn(ids).stream()
+                .collect(Collectors.toMap(TimeDepositJpaEntity::getId, Function.identity()));
+        List<TimeDepositJpaEntity> orderedEntities = ids.stream().map(fetchedById::get).toList();
+        return mapper.toDomain(orderedEntities);
     }
 
     @Override

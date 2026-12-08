@@ -41,7 +41,7 @@ class TimeDepositControllerTest {
 
     @Test
     void getAllTimeDepositsReturnsSpecifiedDepositFieldsAndWithdrawals() throws Exception {
-        when(getAllTimeDeposits.getAllTimeDeposits()).thenReturn(List.of(new TimeDeposit(
+        when(getAllTimeDeposits.getAllTimeDeposits(0, 500)).thenReturn(List.of(new TimeDeposit(
                 7, "premium", 1234.50, LocalDate.of(2025, 1, 15),
                 LocalDate.of(2026, 11, 15),
                 List.of(new Withdrawal(12, 25.75, LocalDate.of(2025, 6, 1))))));
@@ -58,6 +58,19 @@ class TimeDepositControllerTest {
                 .andExpect(jsonPath("$[0].withdrawals[0].date").value("2025-06-01"))
                 .andExpect(jsonPath("$[0].size()").value(6))
                 .andExpect(jsonPath("$[0].withdrawals[0].size()").value(3));
+
+        verify(getAllTimeDeposits).getAllTimeDeposits(0, 500);
+    }
+
+    @Test
+    void getAllTimeDepositsCapsRequestedPageSizeAtFiveHundred() throws Exception {
+        when(getAllTimeDeposits.getAllTimeDeposits(2, 500)).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/v1/time-deposits").param("page", "2").param("size", "750"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+
+        verify(getAllTimeDeposits).getAllTimeDeposits(2, 500);
     }
 
     @Test

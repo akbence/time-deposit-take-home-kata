@@ -34,15 +34,36 @@ class TimeDepositApplicationServiceTest {
         assertThat(repository.saved).isTrue();
     }
 
+    @Test
+    void pagedListCapsPageSizeAtFiveHundred() {
+        InMemoryRepository repository = new InMemoryRepository(List.of());
+        TimeDepositCalculator calculator = new TimeDepositCalculator(
+                List.of(new BasicInterestPolicy()), new NoOpInterestPolicy());
+        TimeDepositApplicationService service = new TimeDepositApplicationService(repository, calculator,
+                Clock.fixed(Instant.parse("2024-02-01T10:00:00Z"), ZoneOffset.UTC));
+
+        service.getAllTimeDeposits(2, 900);
+
+        assertThat(repository.lastPage).isEqualTo(2);
+        assertThat(repository.lastPageSize).isEqualTo(500);
+    }
+
     private static class InMemoryRepository implements TimeDepositRepositoryPort {
         private final List<TimeDeposit> deposits;
         private boolean saved;
+        private int lastPage;
+        private int lastPageSize;
 
         private InMemoryRepository(List<TimeDeposit> deposits) {
             this.deposits = new ArrayList<>(deposits);
         }
 
         @Override public List<TimeDeposit> findAll() { return deposits; }
+        @Override public List<TimeDeposit> findAll(int page, int size) {
+            lastPage = page;
+            lastPageSize = size;
+            return deposits;
+        }
         @Override public void saveAll(List<TimeDeposit> deposits) { saved = true; }
     }
 }

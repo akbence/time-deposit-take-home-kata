@@ -14,6 +14,8 @@ import java.util.List;
 
 @Service
 public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase, UpdateBalancesUseCase {
+    private static final int DEFAULT_PAGE_SIZE = 500;
+    private static final int MAX_PAGE_SIZE = 500;
     private final TimeDepositRepositoryPort repository;
     private final TimeDepositCalculator calculator;
     private final Clock clock;
@@ -28,7 +30,15 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
     @Override
     @Transactional(readOnly = true)
     public List<TimeDeposit> getAllTimeDeposits() {
-        return repository.findAll();
+        return getAllTimeDeposits(0, DEFAULT_PAGE_SIZE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TimeDeposit> getAllTimeDeposits(int page, int size) {
+        int boundedPage = Math.max(page, 0);
+        int boundedSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+        return repository.findAll(boundedPage, boundedSize);
     }
 
     @Override

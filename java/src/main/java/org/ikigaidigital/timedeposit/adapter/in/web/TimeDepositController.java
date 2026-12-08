@@ -45,8 +45,17 @@ public class TimeDepositController {
     @Operation(summary = "List all time deposits", description = "Returns every time deposit and its withdrawals.",
             responses = @ApiResponse(responseCode = "200", description = "Time deposits",
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = TimeDepositResponse.class)))))
-    public List<TimeDepositResponse> getAllTimeDeposits() {
-        return getAllTimeDeposits.getAllTimeDeposits().stream().map(TimeDepositResponse::from).toList();
+    public List<TimeDepositResponse> getAllTimeDeposits(
+            @RequestParam(defaultValue = "0")
+            @io.swagger.v3.oas.annotations.Parameter(description = "Zero-based page index", example = "0")
+            int page,
+            @RequestParam(defaultValue = "500")
+            @io.swagger.v3.oas.annotations.Parameter(description = "Page size; values above 500 are capped", example = "100")
+            int size) {
+        int boundedPage = Math.max(page, 0);
+        int boundedSize = Math.max(1, Math.min(size, 500));
+        return getAllTimeDeposits.getAllTimeDeposits(boundedPage, boundedSize)
+                .stream().map(TimeDepositResponse::from).toList();
     }
 
     @PostMapping("/balance-updates")
