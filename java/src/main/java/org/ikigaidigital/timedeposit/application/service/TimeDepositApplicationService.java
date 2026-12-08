@@ -8,7 +8,6 @@ import org.ikigaidigital.timedeposit.domain.port.out.TimeDepositRepositoryPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -18,13 +17,11 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
     private static final int MAX_PAGE_SIZE = 500;
     private final TimeDepositRepositoryPort repository;
     private final TimeDepositCalculator calculator;
-    private final Clock clock;
 
     public TimeDepositApplicationService(TimeDepositRepositoryPort repository,
-                                         TimeDepositCalculator calculator, Clock clock) {
+                                         TimeDepositCalculator calculator) {
         this.repository = repository;
         this.calculator = calculator;
-        this.clock = clock;
     }
 
     @Override
@@ -42,15 +39,16 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
     }
 
     @Override
-    public void updateBalances() {
-        updateBalances(LocalDate.now(clock));
-    }
-
-    @Override
     @Transactional
     public void updateBalances(LocalDate asOfDate) {
-        List<TimeDeposit> deposits = repository.findAll();
-        calculator.updateBalance(deposits, asOfDate);
-        repository.saveAll(deposits);
+        int lastId = 0;
+        List<TimeDeposit> deposits;
+
+        while (!(deposits = repository.findBatchAfter(lastId, DEFAULT_PAGE_SIZE)).isEmpty()) {
+            lastId = deposits.get(deposits.size() - 1).getId();
+            calculator.updateBalance(deposits, asOfDate);
+            repository.saveAll(deposits);
+            repository.flushAndClear();
+        }
     }
 }

@@ -1,5 +1,6 @@
 package org.ikigaidigital.timedeposit.adapter.out.persistence;
 
+import jakarta.persistence.EntityManager;
 import org.ikigaidigital.timedeposit.adapter.out.persistence.entity.TimeDepositJpaEntity;
 import org.ikigaidigital.timedeposit.domain.model.TimeDeposit;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,8 @@ import static org.mockito.ArgumentMatchers.any;
 class TimeDepositPersistenceAdapterTest {
     private final TimeDepositSpringDataRepository repository = mock(TimeDepositSpringDataRepository.class);
     private final TimeDepositPersistenceMapper mapper = mock(TimeDepositPersistenceMapper.class);
-    private final TimeDepositPersistenceAdapter adapter = new TimeDepositPersistenceAdapter(repository, mapper);
+    private final EntityManager entityManager = mock(EntityManager.class);
+    private final TimeDepositPersistenceAdapter adapter = new TimeDepositPersistenceAdapter(repository, mapper, entityManager);
 
     @Test
     void findsAndMapsAllDeposits() {

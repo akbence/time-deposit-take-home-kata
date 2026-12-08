@@ -1,8 +1,10 @@
 package org.ikigaidigital.timedeposit.adapter.out.persistence;
 
+import jakarta.persistence.EntityManager;
 import org.ikigaidigital.timedeposit.adapter.out.persistence.entity.TimeDepositJpaEntity;
 import org.ikigaidigital.timedeposit.domain.model.TimeDeposit;
 import org.ikigaidigital.timedeposit.domain.port.out.TimeDepositRepositoryPort;
+import org.springframework.data.domain.Limit;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -17,16 +19,13 @@ import java.util.stream.Collectors;
 public class TimeDepositPersistenceAdapter implements TimeDepositRepositoryPort {
     private final TimeDepositSpringDataRepository repository;
     private final TimeDepositPersistenceMapper mapper;
+    private final EntityManager entityManager;
 
     public TimeDepositPersistenceAdapter(TimeDepositSpringDataRepository repository,
-                                         TimeDepositPersistenceMapper mapper) {
+                                         TimeDepositPersistenceMapper mapper, EntityManager entityManager) {
         this.repository = repository;
         this.mapper = mapper;
-    }
-
-    @Override
-    public List<TimeDeposit> findAll() {
-        return mapper.toDomain(repository.findAll());
+        this.entityManager = entityManager;
     }
 
     @Override
@@ -58,5 +57,18 @@ public class TimeDepositPersistenceAdapter implements TimeDepositRepositoryPort 
             }
         }
         repository.saveAll(entities);
+    }
+
+    @Override
+    public List<TimeDeposit> findBatchAfter(int lastId, int batchSize) {
+        List<TimeDepositJpaEntity> entities =
+                repository.findByIdGreaterThanOrderByIdAsc(lastId, Limit.of(batchSize));
+        return mapper.toDomain(entities);
+    }
+
+    @Override
+    public void flushAndClear() {
+        entityManager.flush();
+        entityManager.clear();
     }
 }
