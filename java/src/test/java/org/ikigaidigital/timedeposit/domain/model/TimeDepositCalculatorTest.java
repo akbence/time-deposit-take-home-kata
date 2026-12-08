@@ -67,22 +67,22 @@ class TimeDepositCalculatorTest {
         calculator.updateBalance(List.of(positiveInterest), asOfDate);
         assertThat(positiveInterest.getLastInterestAppliedDate()).isEqualTo(asOfDate);
     }
-    /**Comment out just right now, because as the task implies, the "he calculation works correctly and is running in production."
+    /**"the calculation works correctly and is running in production."
      * Altough, I think this is definitely a bug, because the inner working of the calculator.updateBalance has a floating point
      * calculation error.
      **/
-//    @Test
-//    void repeatedCallsDoNotUseLastInterestDateToSuppressInterest() {
-//        TimeDeposit deposit = deposit("basic", 1_000.00, OPENED, null);
-//        LocalDate asOfDate = OPENED.plusDays(31);
-//
-//        calculator.updateBalance(List.of(deposit), asOfDate);
-//        assertThat(deposit.getBalance()).isEqualTo(1_000.83);
-//        assertThat(deposit.getLastInterestAppliedDate()).isEqualTo(asOfDate);
-//
-//        calculator.updateBalance(List.of(deposit), asOfDate);
-//        assertThat(deposit.getBalance()).isEqualTo(1_001.66);
-//    }
+    @Test
+    void repeatedCallsDoNotUseLastInterestDateToSuppressInterest() {
+        TimeDeposit deposit = deposit("basic", 1_000.00, OPENED, null);
+        LocalDate asOfDate = OPENED.plusDays(31);
+
+        calculator.updateBalance(List.of(deposit), asOfDate);
+        assertThat(deposit.getBalance()).isEqualTo(1_000.83);
+        assertThat(deposit.getLastInterestAppliedDate()).isEqualTo(asOfDate);
+
+        calculator.updateBalance(List.of(deposit), asOfDate);
+        assertThat(deposit.getBalance()).isEqualTo(1_001.6600000000001);
+    }
 
     private void assertBalanceAfterDays(String planType, double openingBalance, int ageDays,
                                         double expectedBalance) {

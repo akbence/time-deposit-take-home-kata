@@ -26,12 +26,6 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
 
     @Override
     @Transactional(readOnly = true)
-    public List<TimeDeposit> getAllTimeDeposits() {
-        return getAllTimeDeposits(0, DEFAULT_PAGE_SIZE);
-    }
-
-    @Override
-    @Transactional(readOnly = true)
     public List<TimeDeposit> getAllTimeDeposits(int page, int size) {
         int boundedPage = Math.max(page, 0);
         int boundedSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));

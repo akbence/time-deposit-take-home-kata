@@ -16,7 +16,7 @@ import java.util.List;
 public class BeanConfiguration {
     @Bean
     Clock applicationClock() {
-        return Clock.systemDefaultZone();
+        return Clock.systemUTC();
     }
 
     @Bean

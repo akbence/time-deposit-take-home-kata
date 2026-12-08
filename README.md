@@ -140,3 +140,18 @@ Assumptions belong only in `ASSUMPTIONS.md`.
 - Include `AI_USAGE.md` (see above).
 - Include tests that show your work did not change the existing calculator's results. Assert
   literal expected values; do not re-implement the calculation in the test code.
+
+
+## Running the solution
+
+Prerequisites: JDK 17+, Docker running.
+
+    cd java
+    ./mvnw spring-boot:run
+
+PostgreSQL starts automatically via Docker Compose.
+
+Open http://localhost:8080/swagger-ui/index.html, choose an endpoint,
+click "Try it out", then "Execute".
+
+Tests (Docker required): ./mvnw test

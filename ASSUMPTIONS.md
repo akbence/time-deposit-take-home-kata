@@ -13,4 +13,4 @@
 - Indexing is limited to `withdrawals.time_deposit_id` and `time_deposits.openedDate` for now. PostgreSQL does not auto-index foreign keys and `GET` joins withdrawals onto deposits.
 - The balance update endpoint returns `204 No Content` on completion. The spec defines the behavior and optional date parameter without prescribing HTTP status codes or a response body.
 - TimeDeposit entity id is non-negative.
-- Calling the updateBalances consecutively with the same date should not change the balance, as interest is only applied once per day. It needs a refactor. 
+- Each call applies one month of interest, even for the same date. This preserves the existing behaviour, so the endpoint is not idempotent and callers must not retry a successful run.
