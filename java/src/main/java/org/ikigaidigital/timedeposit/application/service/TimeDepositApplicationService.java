@@ -5,11 +5,14 @@ import org.ikigaidigital.timedeposit.application.port.in.UpdateBalancesUseCase;
 import org.ikigaidigital.timedeposit.domain.model.TimeDeposit;
 import org.ikigaidigital.timedeposit.domain.model.TimeDepositCalculator;
 import org.ikigaidigital.timedeposit.domain.port.out.TimeDepositRepositoryPort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 
+@Service
 public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase, UpdateBalancesUseCase {
     private final TimeDepositRepositoryPort repository;
     private final TimeDepositCalculator calculator;
@@ -23,6 +26,7 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TimeDeposit> getAllTimeDeposits() {
         return repository.findAll();
     }
@@ -33,6 +37,7 @@ public class TimeDepositApplicationService implements GetAllTimeDepositsUseCase,
     }
 
     @Override
+    @Transactional
     public void updateBalances(LocalDate asOfDate) {
         List<TimeDeposit> deposits = repository.findAll();
         calculator.updateBalance(deposits, asOfDate);
